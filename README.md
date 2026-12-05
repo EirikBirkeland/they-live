@@ -23,4 +23,10 @@ Faktisk skåret nettsteder jeg misliker ganske høyt, og mye fordi det ikke fore
 
 Så, slik ting står er utvidelsen hovedsakelig en slags saklighetsmåler - kombinert med at jeg har tunet den til mine preferanser: Jeg misliker propagandaaktig forherligelse av alternative seksuelle legninger (særlig når barn blir hjernevasket); og jeg misliker skjødesløs masseinnvandring.
 
+FAQ
+Hvorfor blander jeg politikk inn i dette?
+Alt er politikk. Politikk bestemmer om vi lever eller dør. Se på 2. verdenskrig.
+Jeg mener at jeg har ganske gode idéer for å motvirke 3. verdenskrig eller borgerkrig.
+Så da legger jeg litt fedrelandspropaganda inn i programvaren. Håhå!
+
 Lisens: GPL-3.0.
