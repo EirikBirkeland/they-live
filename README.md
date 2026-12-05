@@ -31,4 +31,6 @@ Så da legger jeg litt fedrelandspropaganda inn i programvaren. Håhå!
 
 Bare spør indianerne i USA hva de synes om masseinnvandring.
 
+SEMPER FI!
+
 Lisens: GPL-3.0.
