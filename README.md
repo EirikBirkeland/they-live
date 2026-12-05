@@ -29,4 +29,6 @@ Alt er politikk. Politikk bestemmer om vi lever eller dør. Se på 2. verdenskri
 Jeg mener at jeg har ganske gode idéer for å motvirke 3. verdenskrig eller borgerkrig.
 Så da legger jeg litt fedrelandspropaganda inn i programvaren. Håhå!
 
+Bare spør indianerne i USA hva de synes om masseinnvandring.
+
 Lisens: GPL-3.0.
