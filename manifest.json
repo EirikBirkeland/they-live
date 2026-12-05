@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "They Live",
+  "name": "Saklighetsmåler",
   "version": "1.0",
   "version_name": "1.00",
   "description": "Covers news that isn't news with its true name.",
@@ -15,7 +15,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "They Live settings",
+    "default_title": "Saklighetsmåler",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

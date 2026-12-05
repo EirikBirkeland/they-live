@@ -32,7 +32,7 @@ const PANE_STYLES = `
 }
 .tab img { width: 30px; height: 30px; }
 .body {
-    display: none; width: 310px; max-height: 72vh; overflow-y: auto; box-sizing: border-box;
+    display: none; width: 310px; max-height: 72vh; overflow-x: hidden; overflow-y: auto; box-sizing: border-box;
     padding: 12px 14px 14px; background: #f4f4f4; border: 3px solid #0b0b0b; border-right: none;
     box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.3);
 }
@@ -49,6 +49,9 @@ const PANE_STYLES = `
 .current { background: #0b0b0b; color: #fff; font-weight: 700; }
 .muted { color: #777; }
 .num { font-variant-numeric: tabular-nums; }
+.rank { min-width: 24px; text-align: right; }
+.disclaimer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #ccc; font-size: 11px; line-height: 1.4; color: #666; }
+.link { text-decoration: underline; cursor: pointer; }
 .verdict {
     margin-top: 12px; padding: 9px 11px; background: #0b0b0b; color: #fff;
     font: 900 14px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.03em;
@@ -157,7 +160,7 @@ function rankingSection(stats) {
         const icon = paneElement('img');
         icon.src = iconUrl($_.iconPrefix, 16);
         row.append(
-            paneElement('span', 'num', `${$_.rank}.`),
+            paneElement('span', 'num rank', `${$_.rank}.`),
             icon,
             paneElement('span', 'grow', $_.site),
             paneElement('span', 'num', $_.scoreText),
@@ -174,17 +177,29 @@ function rankingSection(stats) {
     return section;
 }
 
+function disclaimer() {
+    const promptLink = paneElement('span', 'link', 'edit the prompt');
+    promptLink.addEventListener('click', () => chrome.runtime.sendMessage({ type: 'OPEN_OPTIONS' }));
+    const section = paneElement('div', 'disclaimer');
+    section.append(
+        'The only political biases shamelessly included are opposition to woke extremism and mass immigration. Political sources are otherwise not judged. You can ',
+        promptLink,
+        ' if you want to remove the biases.',
+    );
+    return section;
+}
+
 async function drawPane() {
     if (!paneParts) return;
     let stats;
     try {
         stats = await chrome.runtime.sendMessage({ type: 'SITE_STATS' });
     } catch (error) {
-        console.warn('They Live: could not get the site stats.', error);
+        console.warn('Saklighetsmåler: could not get the site stats.', error);
         return;
     }
     if (!stats || stats.error) {
-        console.warn(`They Live: no site stats: ${stats ? stats.error : 'no answer from the background worker'}`);
+        console.warn(`Saklighetsmåler: no site stats: ${stats ? stats.error : 'no answer from the background worker'}`);
         return;
     }
 
@@ -197,12 +212,13 @@ async function drawPane() {
     paneParts.pane.classList.toggle('stinks', stinks);
     paneParts.tabFly.hidden = !stinks;
     paneParts.body.replaceChildren(
-        paneElement('div', 'title', 'They Live'),
+        paneElement('div', 'title', 'Saklighetsmåler'),
         siteSection(current),
         ...verdictSection(current),
         ...pageSection(),
         ...labelSection(current),
         ...rankingSection(stats),
+        disclaimer(),
         ...(stinks ? FLIES.map(fly) : []),
     );
 }
@@ -225,7 +241,7 @@ async function mountPane() {
     const tabShare = paneElement('div', 'num');
     const tabFly = fly({ seconds: 1.8 });
     tabFly.hidden = true;
-    tab.title = 'They Live: stats for this site';
+    tab.title = 'Saklighetsmåler: stats for this site';
     tab.append(tabIcon, tabShare, tabFly);
     const body = paneElement('div', 'body');
     pane.append(tab, body);

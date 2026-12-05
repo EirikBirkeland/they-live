@@ -80,18 +80,22 @@ export async function showSiteHorror(tabId, url) {
     await loadObserved();
     if (!site || !(site in observed) || Object.keys(observed[site]).length < FEWEST_FOR_A_VERDICT) {
         await chrome.action.setIcon({ tabId, path: iconPaths(DEFAULT_ICON) });
-        await chrome.action.setTitle({ tabId, title: 'They Live' });
+        await chrome.action.setTitle({ tabId, title: 'Saklighetsmåler' });
         return;
     }
     const stats = statsOf(site, observed[site]);
     await chrome.action.setIcon({ tabId, path: iconPaths(stats.iconPrefix) });
-    await chrome.action.setTitle({ tabId, title: `They Live: ${site} scores ${stats.scoreText} (${stats.serious} serious, ${stats.labelled} labelled, ${stats.total} seen)` });
+    await chrome.action.setTitle({ tabId, title: `Saklighetsmåler: ${site} scores ${stats.scoreText} (${stats.serious} serious, ${stats.labelled} labelled, ${stats.total} seen)` });
 }
 
 export async function siteStats(url) {
     const currentSite = await siteOf(url);
     await loadObserved();
-    const sites = Object.entries(observed).map(([site, log]) => statsOf(site, log));
+    const { sites: configuredSites } = await chrome.storage.local.get('sites');
+    if (!Array.isArray(configuredSites)) throw new Error('no site list in the settings.');
+    const sites = Object.entries(observed)
+        .filter(([site]) => configuredSites.includes(site))
+        .map(([site, log]) => statsOf(site, log));
     const ranked = sites.filter($_ => $_.total >= FEWEST_FOR_A_VERDICT).sort((a, b) => a.score - b.score);
     const unranked = sites.filter($_ => $_.total < FEWEST_FOR_A_VERDICT).sort((a, b) => b.total - a.total);
     ranked.forEach((stats, index) => { stats.rank = index + 1; });

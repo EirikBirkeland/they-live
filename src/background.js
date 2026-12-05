@@ -22,10 +22,14 @@ chrome.storage.onChanged.addListener(changes => {
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     if (changeInfo.status !== 'loading') return;
-    showSiteHorror(tabId, tab.url).catch(error => console.warn('They Live: could not set the icon.', error));
+    showSiteHorror(tabId, tab.url).catch(error => console.warn('Saklighetsmåler: could not set the icon.', error));
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.type === 'OPEN_OPTIONS') {
+        chrome.runtime.openOptionsPage();
+        return false;
+    }
     if (message.type === 'SITE_STATS') {
         siteStats(sender.url).then(sendResponse, error => sendResponse({ error: error.message }));
         return true;
@@ -34,7 +38,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     judge(message.items).then(
         verdicts => {
             sendResponse({ verdicts });
-            noteVerdicts(sender, message.items, verdicts).catch(error => console.warn('They Live: could not log the verdicts.', error));
+            noteVerdicts(sender, message.items, verdicts).catch(error => console.warn('Saklighetsmåler: could not log the verdicts.', error));
         },
         error => sendResponse({ error: error.message }),
     );
@@ -86,7 +90,7 @@ async function askModel(settings, texts) {
     const byId = new Map(answer.verdicts.map($_ => [Number($_.id), $_]));
     const labelledCount = answer.verdicts.filter($_ => $_.label).length;
     const seriousCount = answer.verdicts.filter($_ => !$_.label && $_.serious === true).length;
-    console.log(`They Live: ${texts.length} items judged, ${labelledCount} labelled, ${seriousCount} serious.`);
+    console.log(`Saklighetsmåler: ${texts.length} items judged, ${labelledCount} labelled, ${seriousCount} serious.`);
 
     return texts.map((text, index) => {
         const verdict = byId.get(index + 1);

@@ -72,7 +72,7 @@ async function judgeElements(elements, limit, isArticle) {
         answer = { error: error.message };
     }
     if (!answer || answer.error) {
-        console.warn(`They Live: ${answer ? answer.error : 'no answer from the background worker'}`);
+        console.warn(`Saklighetsmåler: ${answer ? answer.error : 'no answer from the background worker'}`);
         elements.forEach($_ => $_.setAttribute(STATE, 'failed'));
         return;
     }
