@@ -2,7 +2,7 @@
 
 En Chromium-utvidelse som leser nyhetsforsider gjennom Gemma 4 31B. Den dekker over klikkagn, meninger forkledd som nyheter, pressemeldinger, skremsler, sladder og fyllstoff med en etikett i They Live-stil. Hold musepekeren over en etikett for å se originalen.
 
-Hvert nettsted i listen får en poengsum ut fra hvor mange seriøse overskrifter det har mot hvor mange som blir merket. Ikonet i verktøylinjen skifter farge etter poengsummen, og et sidepanel viser statistikk for nettstedet og en rangering av alle nettstedene.
+Hvert nettsted i listen får en poengsum ut fra hvor mange seriøse overskrifter det har kontra hvor mange som blir merket. Ikonet i verktøylinjen skifter farge etter poengsummen, og et sidepanel viser statistikk for nettstedet og en rangering av alle nettstedene.
 
 ![Saklighetsmåler på aftenposten.no](screenshot.png)
 
