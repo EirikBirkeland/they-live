@@ -4,6 +4,8 @@ En Chromium-utvidelse som leser nyhetsforsider gjennom Gemma 4 31B. Den dekker o
 
 Hvert nettsted i listen får en poengsum ut fra hvor mange seriøse overskrifter det har mot hvor mange som blir merket. Ikonet i verktøylinjen skifter farge etter poengsummen, og et sidepanel viser statistikk for nettstedet og en rangering av alle nettstedene.
 
+![Saklighetsmåler på aftenposten.no](screenshot.png)
+
 Oppsett: Last inn mappen som upakket utvidelse fra nettleserens utvidelsesside, åpne innstillingssiden og legg inn en API-nøkkel fra OpenRouter. Der kan du også endre nettsteder, modell og prompt.
 
 Utvidelsen inneholder to politiske valg:
