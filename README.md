@@ -1,4 +1,4 @@
-Saklighetsmåler
+### Saklighetsmåler (for det 21. århundre anno domini)
 
 En Chromium-utvidelse som leser nyhetsforsider gjennom Gemma 4 31B. Den dekker over klikkagn, meninger forkledd som nyheter, pressemeldinger, skremsler, sladder og fyllstoff med en etikett i They Live-stil. Hold musepekeren over en etikett for å se originalen.
 
