@@ -10,9 +10,9 @@ Oppsett: Last inn mappen som upakket utvidelse fra nettleserens utvidelsesside, 
 
 Utvidelsen inneholder to politiske valg:
 - all fremming av masseinnvandring flagges
-- "woke"-propaganda flagges, slik som Pride-feiring i barnehagen
+- spesifikt radikal "woke"-propaganda flagges, slik som Pride-feiring i barnehagen
 
-Disse to kan du imidlertid endre til forslagsvis:
+Dersom du er venstreradikal og upatriotisk, kan du imidlertid endre disse til forslagsvis:
 - all motstand mot masseinnvandring
 - all fremming av det norske flagg
 (dersom du er venstreekstrem og hater vårt land!)
